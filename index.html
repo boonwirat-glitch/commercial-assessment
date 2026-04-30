@@ -165,8 +165,8 @@ tr.or.open .ol{display:block}
 .bcg-slider-wrap{background:var(--sf);border:1px solid var(--br2);border-radius:8px;padding:14px 16px;margin-bottom:14px}
 .bcg-slider-row{display:flex;align-items:center;gap:12px;margin-top:6px}
 .bcg-slider-row input[type=range]{flex:1;accent-color:var(--ac)}
-.bcg-scatter-wrap{background:var(--sf);border:1px solid var(--br2);border-radius:8px;padding:14px;overflow:auto}
-.bcg-lists{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.bcg-scatter-wrap{background:var(--sf);border:1px solid var(--br2);border-radius:8px;padding:14px;overflow-x:auto;width:100%}
+.bcg-lists{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .bcg-qcard{background:var(--sf);border:1px solid var(--br2);border-radius:7px;padding:11px 13px}
 .bcg-qcard-title{font-size:11px;font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:5px}
 .bcg-qitem{font-size:11px;padding:3px 0;border-bottom:1px solid var(--br2);display:flex;justify-content:space-between;gap:8px}
@@ -756,7 +756,7 @@ function bcgTip(e,i){
   showTT(e,txt,true);
 }
 function bcgScatter(accts,gmvThr,tThr){
-  const W=560,H=300,PL=64,PT=24,PR=20,PB=48;
+  const W=860,H=480,PL=72,PT=30,PR=24,PB=56;
   const pw=W-PL-PR,ph=H-PT-PB;
   const gmvs=accts.map(a=>a.latest_gmv).filter(v=>v>0);
   if(!gmvs.length)return'';
@@ -788,14 +788,14 @@ function bcgScatter(accts,gmvThr,tThr){
   // X ticks
   [50000,100000,500000,1000000,5000000,10000000,50000000].forEach(v=>{
     const x=xp(v);if(x<PL||x>PL+pw)return;
-    s+=`<text x="${x}" y="${PT+ph+13}" text-anchor="middle" fill="#484f58" font-size="9" font-family="monospace">${fmtM(v)}</text>`;
+    s+=`<text x="${x}" y="${PT+ph+13}" text-anchor="middle" fill="#484f58" font-size="10" font-family="monospace">${fmtM(v)}</text>`;
     s+=`<line x1="${x}" y1="${PT+ph}" x2="${x}" y2="${PT+ph+3}" stroke="#30363d"/>`;
   });
   // Y ticks
   [-50,0,50,100,200,300].forEach(v=>{
     if(v<yMin||v>yMax)return;
     const y=yp(v);if(y<PT||y>PT+ph)return;
-    s+=`<text x="${PL-5}" y="${y+3}" text-anchor="end" fill="#484f58" font-size="9" font-family="monospace">${v>0?'+':''}${v}%</text>`;
+    s+=`<text x="${PL-5}" y="${y+3}" text-anchor="end" fill="#484f58" font-size="10" font-family="monospace">${v>0?'+':''}${v}%</text>`;
     s+=`<line x1="${PL-2}" y1="${y}" x2="${PL}" y2="${y}" stroke="#30363d"/>`;
   });
   // Axis labels
@@ -808,7 +808,7 @@ function bcgScatter(accts,gmvThr,tThr){
     const x=xp(a.latest_gmv),y=yp(a.gmv_pct);
     const q=bcgQuadrant(a,gmvThr,tThr);
     const c=q?{star:'#3fb950',watch:'#d29922',rising:'#58a6ff',atrisk:'#f85149'}[q.key]:'#484f58';
-    const r=Math.max(4,Math.round(Math.sqrt(a.latest_gmv/maxGMV)*20));
+    const r=Math.max(5,Math.round(Math.sqrt(a.latest_gmv/maxGMV)*28));
     s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="0.75" stroke="#0d1117" stroke-width="1" data-i="${i}" style="cursor:pointer" onmouseover="bcgTip(event,${i})" onmouseout="hideTT()"/>`;
   });
   s+='</svg>';
